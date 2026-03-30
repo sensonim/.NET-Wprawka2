@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Wprawka1.Models.Projekt>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nazwa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Opis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Budzet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataRozpoczecia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataZakonczenia)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nazwa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Opis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Budzet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataRozpoczecia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataZakonczenia)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProjektId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ProjektId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProjektId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<form asp-action="Index" method="get">
+    <p>
+        Szukaj po nazwie: <input type="text" name="searchString" />
+		<br />
+        Wyszukaj te z budżetem równym przynajmniej: <input type="number" name="minBudzet" step="0.01" min="0" /> <br />
+        <input type="submit" value="Filtruj" class="btn btn-primary" />
+    </p>
+</form>
+
+<br />
+
+<form asp-action="Index" method="get">
+    <p>
+        <input type="submit" value="Reset" class="btn btn-primary" />
+    </p>
+</form>

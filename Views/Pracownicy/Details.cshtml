@@ -1,0 +1,78 @@
+﻿@model Wprawka1.Models.Pracownik
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Pracownik</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PracownikId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PracownikId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Imie)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Imie)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nazwisko)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nazwisko)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Stanowisko)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Stanowisko)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Pensja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Pensja)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DepartamentId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DepartamentId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Departament)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Departament.Lokalizacja)
+        </dd>
+    </dl>
+
+	<h5>Projekty:</h5>
+    @if (Model.Projekty != null && Model.Projekty.Any())
+    {
+        <ul>
+            @foreach (var pr in Model.Projekty)
+            {
+                <li>
+                    <p><em>@pr.Nazwa</em></p>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p><em>Brak przypisanych projektów.</em></p>
+    }
+
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.PracownikId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

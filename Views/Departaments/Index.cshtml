@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Wprawka1.Models.Departament>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nazwa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Lokalizacja)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nazwa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Lokalizacja)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DepartamentId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.DepartamentId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.DepartamentId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+
+<form asp-action="Index" method="get">
+    <p>
+        Szukaj po lokalizacji: <input type="text" name="searchString" />
+        <input type="submit" value="Filtruj" class="btn btn-primary" />
+    </p>
+</form>
+
+<br />
+
+<form asp-action="Index" method="get">
+    <p>
+        <input type="submit" value="Reset" class="btn btn-primary" />
+    </p>
+</form>
